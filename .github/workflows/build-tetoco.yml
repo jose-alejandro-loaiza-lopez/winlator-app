@@ -1,0 +1,64 @@
+name: Build Winlator Tetoco
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install SDK, NDK and CMake
+        run: |
+          set -e
+          if [ -z "$ANDROID_HOME" ]; then
+            export ANDROID_HOME=/usr/local/lib/android/sdk
+          fi
+          export ANDROID_SDK_ROOT="$ANDROID_HOME"
+          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT" >> "$GITHUB_ENV"
+
+          SDKMANAGER="$(command -v sdkmanager || true)"
+          if [ -z "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "$ANDROID_HOME" -name sdkmanager -type f | head -n 1)"
+          fi
+          echo "Using sdkmanager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses || true
+          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0" "ndk;24.0.8215888" "cmake;3.22.1"
+
+      - name: Apply Tetoco multi-touch patch
+        run: |
+          if [ -d .tetoco-patch ]; then
+            cp .tetoco-patch/TouchForwarder.java    app/src/main/java/com/winlator/widget/TouchForwarder.java
+            cp .tetoco-patch/TouchpadView.java      app/src/main/java/com/winlator/widget/TouchpadView.java
+            cp .tetoco-patch/InputControlsView.java app/src/main/java/com/winlator/widget/InputControlsView.java
+            cp .tetoco-patch/ShortcutSettingsDialog.java app/src/main/java/com/winlator/contentdialog/ShortcutSettingsDialog.java
+            cp .tetoco-patch/XServerDisplayActivity.java app/src/main/java/com/winlator/XServerDisplayActivity.java
+            cp .tetoco-patch/shortcut_settings_dialog.xml app/src/main/res/layout/shortcut_settings_dialog.xml
+            cp .tetoco-patch/arrays.xml app/src/main/res/values/arrays.xml
+            cp .tetoco-patch/AndroidManifest.xml app/src/main/AndroidManifest.xml
+          else
+            echo "Patch already applied in source tree"
+          fi
+
+      - name: Build debug APK
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: winlator-tetoco-debug
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
