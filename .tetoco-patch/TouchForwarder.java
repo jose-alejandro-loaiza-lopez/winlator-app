@@ -169,8 +169,13 @@ public class TouchForwarder {
     }
 
     private void writerLoop() {
+        byte[] pending = null;
         while (running) {
             try {
+                byte[] packet = pending != null ? pending : queue.poll(200, TimeUnit.MILLISECONDS);
+                pending = null;
+                if (packet == null) continue;
+
                 if (!connected) {
                     Socket s = new Socket();
                     s.setTcpNoDelay(true);
@@ -179,9 +184,6 @@ public class TouchForwarder {
                     connected = true;
                     Log.i(TAG, "connected to plugin on 127.0.0.1:" + PORT);
                 }
-
-                byte[] packet = queue.poll(200, TimeUnit.MILLISECONDS);
-                if (packet == null) continue;
 
                 OutputStream out = socket.getOutputStream();
                 out.write(packet);
