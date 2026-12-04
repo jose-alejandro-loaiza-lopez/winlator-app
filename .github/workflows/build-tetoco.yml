@@ -1,0 +1,49 @@
+name: Build Winlator Tetoco
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK, NDK and CMake
+        run: |
+          yes | sdkmanager --licenses || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0" "ndk;24.0.8215888" "cmake;3.22.1"
+
+      - name: Apply Tetoco multi-touch patch
+        run: |
+          if [ -d .tetoco-patch ]; then
+            cp .tetoco-patch/TouchForwarder.java    app/src/main/java/com/winlator/widget/TouchForwarder.java
+            cp .tetoco-patch/TouchpadView.java      app/src/main/java/com/winlator/widget/TouchpadView.java
+            cp .tetoco-patch/InputControlsView.java app/src/main/java/com/winlator/widget/InputControlsView.java
+          else
+            echo "Patch already applied in source tree"
+          fi
+
+      - name: Build debug APK
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: winlator-tetoco-debug
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
