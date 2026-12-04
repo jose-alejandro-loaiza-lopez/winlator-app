@@ -391,7 +391,9 @@ public class InputControlsView extends View {
                             touchpadView.setPointerButtonLeftEnabled(false);
                         }
                     }
-                    if (!handled && !touchpadView.isForwardingTouch()) touchpadView.onTouchEvent(event);
+                    // Always pass to touchpad for mouse/click compatibility (menus expect mouse).
+                    // Bridge forwarding is handled separately above for multi-touch.
+                    if (!handled) touchpadView.onTouchEvent(event);
                     break;
                 }
                 case MotionEvent.ACTION_MOVE: {
@@ -404,7 +406,9 @@ public class InputControlsView extends View {
                         for (ControlElement element : profile.getElements()) {
                             if (element.handleTouchMove(movePointerId, x, y)) handled = true;
                         }
-                        if (!handled && !touchpadView.isForwardingTouch()) touchpadView.onTouchEvent(event);
+                        // Always pass to touchpad for mouse/click compatibility (menus expect mouse).
+                    // Bridge forwarding is handled separately above for multi-touch.
+                    if (!handled) touchpadView.onTouchEvent(event);
                     }
                     break;
                 }
@@ -414,7 +418,9 @@ public class InputControlsView extends View {
                     float x = event.getX(actionIndex);
                     float y = event.getY(actionIndex);
                     for (ControlElement element : profile.getElements()) if (element.handleTouchUp(pointerId, x, y)) handled = true;
-                    if (!handled && !touchpadView.isForwardingTouch()) touchpadView.onTouchEvent(event);
+                    // Always pass to touchpad for mouse/click compatibility (menus expect mouse).
+                    // Bridge forwarding is handled separately above for multi-touch.
+                    if (!handled) touchpadView.onTouchEvent(event);
                     break;
                 }
             }
