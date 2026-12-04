@@ -178,7 +178,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
             requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR;
         }
         else {
-            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE;
+            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE;
         }
 
         setRequestedOrientation(requestedOrientation);
