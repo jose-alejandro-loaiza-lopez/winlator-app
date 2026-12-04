@@ -42,6 +42,11 @@ jobs:
             cp .tetoco-patch/TouchForwarder.java    app/src/main/java/com/winlator/widget/TouchForwarder.java
             cp .tetoco-patch/TouchpadView.java      app/src/main/java/com/winlator/widget/TouchpadView.java
             cp .tetoco-patch/InputControlsView.java app/src/main/java/com/winlator/widget/InputControlsView.java
+            cp .tetoco-patch/ShortcutSettingsDialog.java app/src/main/java/com/winlator/contentdialog/ShortcutSettingsDialog.java
+            cp .tetoco-patch/XServerDisplayActivity.java app/src/main/java/com/winlator/XServerDisplayActivity.java
+            cp .tetoco-patch/shortcut_settings_dialog.xml app/src/main/res/layout/shortcut_settings_dialog.xml
+            cp .tetoco-patch/arrays.xml app/src/main/res/values/arrays.xml
+            cp .tetoco-patch/AndroidManifest.xml app/src/main/AndroidManifest.xml
           else
             echo "Patch already applied in source tree"
           fi
