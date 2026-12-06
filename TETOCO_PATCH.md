@@ -25,11 +25,20 @@ plugin que ya está en `BepInEx/plugins/TetocoTouch.dll`.
 > En `main` no uses `apply.sh` ni `winlator.patch` directamente: están generados
 > contra `3981d86`. Usá `.tetoco-patch/` (el workflow ya lo hace).
 
+> **Importante (APK que funciona):** el workflow de `main` compila por defecto
+> la rama `tetoco-11.2-official`, no `main`. Los cambios de Vortek posteriores a
+> `3981d86` que tiene `main` hacen fallar D3D11 en Tetote
+> (`d3d11: failed to create factory (80004005)`) y dejan el juego en negro.
+> Para compilar `main` a propósito, lanzá el workflow a mano con
+> `source_ref = main`. Para jugar, usá el build por defecto (baseline 11.2).
+
 ## Estado actual
 
 - **Último cambio de código:** `8ef450f` (lazy-connect + mouse para menús),
   adaptado sobre la base actual de `main`.
 - **Build:** automático en cada push a `main`; release con tag `tetoco-<run>`.
+- **Fuente del APK:** por defecto `tetoco-11.2-official` (baseline oficial
+  `3981d86`), que es la que funciona con Tetote.
 - **APK:** se descarga desde GitHub Releases o desde el artifact
   `winlator-tetoco-debug`.
 
@@ -189,22 +198,25 @@ de Winlator o con `tar` por ADB.
 
 ## Compilar
 
-### Opción A: GitHub Actions (main)
+### Opción A: GitHub Actions (recomendado: baseline 11.2)
 
 1. Hacer push a `main` (o correr **Actions → Build Winlator Tetoco → Run workflow**).
-2. El workflow aplica `.tetoco-patch/` sobre la base actual, compila y publica
-   el APK en **Releases** (tag `tetoco-<run>`).
+2. El workflow compila por defecto `tetoco-11.2-official`, aplica
+   `.tetoco-patch/`, y publica el APK en **Releases** (tag `tetoco-<run>`).
 3. Descargar el APK desde Releases o desde el artifact `winlator-tetoco-debug`.
 4. Desinstalar Winlator oficial e instalar el APK descargado.
 
-### Opción B: local sobre `main`
+Si querés compilar la base nueva de `main` (puede fallar D3D11 en Tetote),
+lanzá el workflow a mano y poné `source_ref = main`.
+
+### Opción B: local sobre `tetoco-11.2-official`
 
 ```bash
 git clone https://github.com/jose-alejandro-loaiza-lopez/winlator-app
 cd winlator-app
-git checkout main
+git checkout tetoco-11.2-official
 
-# Aplicar los archivos del parche sobre la base actual:
+# Aplicar los archivos del parche (o usar apply.sh):
 cp .tetoco-patch/TouchForwarder.java    app/src/main/java/com/winlator/widget/
 cp .tetoco-patch/TouchpadView.java      app/src/main/java/com/winlator/widget/
 cp .tetoco-patch/InputControlsView.java app/src/main/java/com/winlator/widget/
@@ -217,13 +229,14 @@ cp .tetoco-patch/AndroidManifest.xml app/src/main/
 ./gradlew assembleDebug
 ```
 
-En `main`, **no** uses `apply.sh` ni `winlator.patch`: esos están pensados para
-la base oficial `3981d86` (rama `tetoco-11.2-official`). El workflow ya aplica
-`.tetoco-patch/` correctamente.
+Para desarrollar sobre `main`, cambiá `git checkout main`. Ojo: la base nueva de
+`main` puede dejar Tetote en negro por los cambios de Vortek; para jugar usá el
+baseline `tetoco-11.2-official`. En `main`, **no** uses `apply.sh` ni
+`winlator.patch`: esos están pensados para la base oficial `3981d86`.
 
 ### Opción C: Android Studio
 
-1. Abrir el fork en la rama `main`.
+1. Abrir el fork en la rama `tetoco-11.2-official` (o `main` solo para probar).
 2. Copiar los archivos de `.tetoco-patch/` a sus rutas correspondientes, o
    correr el workflow de Actions.
 3. Verificar en **SDK Manager**: Android SDK Platform 35, Build-Tools 35.0.0,
@@ -269,12 +282,15 @@ orientación.
 
 ### Gráficos
 
-La combinación verificada fue **DXVK 1.10.3 + Vortek** sobre Mali-G720.
+La combinación verificada fue **DXVK 1.10.3 + Vortek** sobre Mali-G720, con la
+base oficial **`tetoco-11.2-official` (`3981d86`)**.
 
 Si aparece `d3d11: failed to create factory (80004005)` o
 `d3d11: failed to create device and context`, el problema es el wrapper
 gráfico, no el touch:
 
+- Verificá que el APK sea el build por defecto del workflow (baseline 11.2).
+  Un APK compilado desde `main` puede fallar por los cambios nuevos de Vortek.
 - Probar **DXVK 2.4.1** desde el engranaje de configuración de DXVK.
 - O cambiar **DX Wrapper** a **WineD3D** para descartar.
 
