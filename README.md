@@ -8,6 +8,18 @@ Winlator is an Android application that lets you to run Windows (x86_64) applica
 This repository stores the latest updates for the Winlator app source.<br>
 For more information and releases, please visit the main repository: https://github.com/brunodev85/winlator
 
+## Tetoco multi-touch patch (fork)
+
+This branch includes a multi-touch bridge and a shortcut orientation option for
+Tetote Connect. The bridge runs over TCP on `127.0.0.1:47832`, connects on the
+first real touch, and keeps the normal mouse path active for menus.
+
+Every push to `main` builds the APK and publishes it to **GitHub Releases**
+(tag `tetoco-<run>`).
+
+See [TETOCO_PATCH.md](TETOCO_PATCH.md) for the full documentation (in Spanish):
+build, install, shortcut configuration, verification and troubleshooting.
+
 # Credits and Third-party apps
 
 - GLIBC Patches by [Termux Pacman](https://github.com/termux-pacman/glibc-packages)
