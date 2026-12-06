@@ -14,6 +14,10 @@ This branch includes a multi-touch bridge and a shortcut orientation option for
 Tetote Connect. The bridge runs over TCP on `127.0.0.1:47832`, connects on the
 first real touch, and keeps the normal mouse path active for menus.
 
+This is the known-good Winlator 11.2 baseline (`3981d86`). The release workflow
+on `main` builds this branch by default; newer upstream Vortek changes on
+`main` break D3D11 in Tetote (`d3d11: failed to create factory (80004005)`).
+
 See [TETOCO_PATCH.md](TETOCO_PATCH.md) for the full documentation (in Spanish):
 build, install, shortcut configuration, verification and troubleshooting.
 
