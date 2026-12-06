@@ -5,6 +5,9 @@ on:
   push:
     branches: [ main, master ]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -56,9 +59,29 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon assembleDebug
 
-      - name: Upload APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: winlator-tetoco-debug
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+
+      - name: Prepare release APK
+        run: |
+          mkdir -p release
+          cp app/build/outputs/apk/debug/app-debug.apk \
+            "release/WinlatorTetoco-${GITHUB_REF_NAME}-${GITHUB_RUN_NUMBER}.apk"
+          ls -lh release
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: tetoco-${{ github.run_number }}
+          name: Tetoco build #${{ github.run_number }}
+          body: |
+            Build automático de Winlator + Tetoco.
+            - Rama: `${{ github.ref_name }}`
+            - Commit: `${{ github.sha }}`
+            - Run: `${{ github.run_number }}`
+          files: release/*.apk
+          make_latest: true

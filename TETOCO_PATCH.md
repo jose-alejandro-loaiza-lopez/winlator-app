@@ -22,6 +22,8 @@ plugin que ya está en `BepInEx/plugins/TetocoTouch.dll`.
 - **Último build verificado:** GitHub Actions run `47362650989`
 - **APK de ese build:** `WinlatorTetoco-11.2-official-menufix.apk`
 - **SHA-256:** `2d2f4db7c70c7bedc274deb4d1b0befc09b8a31baf87ede794bc8b5c28978405`
+- **Releases:** cada push a `main` compila y publica el APK en GitHub Releases
+  (tag `tetoco-<run>`).
 
 Comportamiento actual:
 
@@ -101,7 +103,8 @@ Detalles del `TouchForwarder`:
 
 - **`build.yml`**
   Workflow de GitHub Actions. Copia `.tetoco-patch/` al repo de Winlator,
-  ejecuta `./gradlew assembleDebug` y sube el APK como artifact.
+  ejecuta `./gradlew assembleDebug`, sube el APK como artifact y crea un
+  GitHub Release con el APK.
 
 - **`.github/workflows/build-tetoco.yml`**
   El mismo workflow con la ruta que espera GitHub.
@@ -120,9 +123,12 @@ Detalles del `TouchForwarder`:
 
 ### APKs
 
-Esta carpeta **no guarda APKs**. El build actual se descarga desde GitHub
-Actions (artifact `winlator-tetoco-debug`). Cada build de Actions tiene una
-firma debug distinta, así que hay que desinstalar Winlator antes de instalar.
+Esta carpeta **no guarda APKs**. Cada push a `main` compila y publica el APK
+en **GitHub Releases** (tag `tetoco-<run>`); también queda disponible como
+artifact `winlator-tetoco-debug` en la corrida de Actions.
+
+Cada build de Actions tiene una firma debug distinta, así que hay que
+desinstalar Winlator antes de instalar.
 
 ### Plugin del juego
 
@@ -183,7 +189,8 @@ de Winlator o con `tar` por ADB.
    - `.github/workflows/build-tetoco.yml`
    - `TETOCO_PATCH.md`
 3. Ir a **Actions → Build Winlator Tetoco → Run workflow**.
-4. Cuando termine, descargar el artifact `winlator-tetoco-debug`.
+4. Cuando termine, descargar el APK desde **Releases** (tag `tetoco-<run>`)
+   o desde el artifact `winlator-tetoco-debug`.
 5. Desinstalar Winlator oficial e instalar el APK descargado.
 
 También podés usar directamente la rama `tetoco-11.2-official` de este fork y
@@ -382,6 +389,7 @@ pero no se espera una mejora de FPS.
 - `repo-files/` es una copia para subir al fork; mantenerla sincronizada.
 - `winlator.patch` se genera contra la base `3981d86`. Si tu checkout es otro,
   usá `apply.sh` o el workflow con `.tetoco-patch/`.
-- Los APKs no se versionan en esta carpeta; se descargan desde Actions.
+- Los APKs no se versionan en esta carpeta; se descargan desde Releases o
+  desde el artifact de Actions.
 - Documentación remota: `TETOCO_PATCH.md` en la raíz del fork y
   `.tetoco-patch/README.md` como puntero.
