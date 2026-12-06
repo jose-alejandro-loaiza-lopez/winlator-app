@@ -17,9 +17,17 @@ plugin que ya está en `BepInEx/plugins/TetocoTouch.dll`.
 ## Ramas
 
 - **`main`**: base actual del fork. Cada push compila y publica el APK en
-  GitHub Releases.
+  GitHub Releases. **Por defecto el workflow compila esta rama
+  (`tetoco-11.2-official`), no `main`.**
 - **`tetoco-11.2-official`**: baseline oficial de Winlator 11.2 (`3981d86`).
-  Es la rama de esta documentación.
+  Es la rama de esta documentación y la que se usa para los APK que funcionan.
+
+> **Importante:** los cambios de Vortek posteriores a `3981d86` que tiene
+> `main` hacen fallar D3D11 en Tetote
+> (`d3d11: failed to create factory (80004005)`) y dejan el juego en negro.
+> Por eso el workflow de `main` compila por defecto `tetoco-11.2-official`.
+> Para compilar `main` a propósito, lanzá el workflow a mano con
+> `source_ref = main`.
 
 ## Estado actual
 
@@ -29,7 +37,8 @@ plugin que ya está en `BepInEx/plugins/TetocoTouch.dll`.
 - **APK de ese build:** `WinlatorTetoco-11.2-official-menufix.apk`
 - **SHA-256:** `2d2f4db7c70c7bedc274deb4d1b0befc09b8a31baf87ede794bc8b5c28978405`
 - **Releases de `main`:** cada push compila y publica el APK (tag
-  `tetoco-<run>`).
+  `tetoco-<run>`). El build por defecto sale de `tetoco-11.2-official`; el
+  nombre del asset incluye `11.2` para distinguirlo de un build de `main`.
 
 Comportamiento actual:
 
@@ -195,12 +204,16 @@ de Winlator o con `tar` por ADB.
    - `.github/workflows/build-tetoco.yml`
    - `TETOCO_PATCH.md`
 3. Ir a **Actions → Build Winlator Tetoco → Run workflow**.
+   - Con el workflow actual, el build por defecto compila
+     `tetoco-11.2-official` (baseline que funciona).
+   - Para compilar `main`, lanzarlo a mano con `source_ref = main`.
 4. Cuando termine, descargar el APK desde **Releases** (tag `tetoco-<run>`)
    o desde el artifact `winlator-tetoco-debug`.
 5. Desinstalar Winlator oficial e instalar el APK descargado.
 
 También podés usar directamente la rama `tetoco-11.2-official` de este fork y
-correr el workflow desde ahí.
+correr el workflow desde ahí. Los APK compilados desde `main` pueden fallar en
+D3D11 por los cambios nuevos de Vortek.
 
 ### Opción B: local
 
@@ -269,12 +282,15 @@ orientación.
 
 ### Gráficos
 
-La combinación verificada fue **DXVK 1.10.3 + Vortek** sobre Mali-G720.
+La combinación verificada fue **DXVK 1.10.3 + Vortek** sobre Mali-G720, con la
+base oficial **`tetoco-11.2-official` (`3981d86`)**.
 
 Si aparece `d3d11: failed to create factory (80004005)` o
 `d3d11: failed to create device and context`, el problema es el wrapper
 gráfico, no el touch:
 
+- Verificá que el APK sea el build por defecto del workflow (baseline 11.2).
+  Un APK compilado desde `main` puede fallar por los cambios nuevos de Vortek.
 - Probar **DXVK 2.4.1** desde el engranaje de configuración de DXVK.
 - O cambiar **DX Wrapper** a **WineD3D** para descartar.
 
