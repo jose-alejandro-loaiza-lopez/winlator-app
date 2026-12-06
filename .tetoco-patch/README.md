@@ -14,3 +14,7 @@ Resumen:
 
 Para compilar: ejecutar el workflow **Build Winlator Tetoco** o usar
 `apply.sh` / `winlator.patch` desde la raíz del repo.
+
+El workflow de `main` compila por defecto `tetoco-11.2-official` (baseline
+`3981d86`) porque los cambios nuevos de Vortek en `main` rompen D3D11 en
+Tetote. Para compilar `main`, lanzar el workflow con `source_ref = main`.
