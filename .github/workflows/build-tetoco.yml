@@ -77,7 +77,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: tetoco-${{ github.run_number }}
-          name: Tetoco build #${{ github.run_number }}
+          name: "Tetoco build #${{ github.run_number }}"
           body: |
             Build automático de Winlator + Tetoco.
             - Rama: `${{ github.ref_name }}`
