@@ -39,6 +39,9 @@ plugin que ya está en `BepInEx/plugins/TetocoTouch.dll`.
 - **Build:** automático en cada push a `main`; release con tag `tetoco-<run>`.
 - **Fuente del APK:** por defecto `tetoco-11.2-official` (baseline oficial
   `3981d86`), que es la que funciona con Tetote.
+- **Último build del baseline:** run `47672241665`, release `tetoco-14`,
+  APK `WinlatorTetoco-11.2-14.apk`.
+- **SHA-256 del APK:** `9372cfc109e001876599a5062e69feab2d6c6bd27e75decca0c1ad159456bf1a`.
 - **APK:** se descarga desde GitHub Releases o desde el artifact
   `winlator-tetoco-debug`.
 
