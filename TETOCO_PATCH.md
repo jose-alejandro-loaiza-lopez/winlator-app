@@ -32,9 +32,6 @@ Comportamiento actual:
 - El menú y el gameplay pueden recibir mouse + touch a la vez; si en alguna
   pantalla aparece un doble toque, se puede afinar después.
 
-> Los APK que están en `apk/` y `apk-new/` son builds viejos (run `47287343976`,
-> SHA `212b0022...`). No los uses si querés el comportamiento actual.
-
 ---
 
 ## Cómo funciona
@@ -123,9 +120,9 @@ Detalles del `TouchForwarder`:
 
 ### APKs
 
-- **`apk/app-debug.apk`**, **`apk/app-debug-prev.apk`**, **`apk-new/app-debug.apk`**
-  Builds viejos. No son el APK actual. El build actual se descarga desde
-  GitHub Actions (artifact `winlator-tetoco-debug`).
+Esta carpeta **no guarda APKs**. El build actual se descarga desde GitHub
+Actions (artifact `winlator-tetoco-debug`). Cada build de Actions tiene una
+firma debug distinta, así que hay que desinstalar Winlator antes de instalar.
 
 ### Plugin del juego
 
@@ -385,6 +382,6 @@ pero no se espera una mejora de FPS.
 - `repo-files/` es una copia para subir al fork; mantenerla sincronizada.
 - `winlator.patch` se genera contra la base `3981d86`. Si tu checkout es otro,
   usá `apply.sh` o el workflow con `.tetoco-patch/`.
-- `apk/` y `apk-new/` son históricos; no usar para instalar.
+- Los APKs no se versionan en esta carpeta; se descargan desde Actions.
 - Documentación remota: `TETOCO_PATCH.md` en la raíz del fork y
   `.tetoco-patch/README.md` como puntero.
