@@ -17,6 +17,11 @@ first real touch, and keeps the normal mouse path active for menus.
 Every push to `main` builds the APK and publishes it to **GitHub Releases**
 (tag `tetoco-<run>`).
 
+The workflow builds the known-good `tetoco-11.2-official` branch by default
+(baseline `3981d86`). Newer upstream Vortek changes on `main` break D3D11 in
+Tetote (`d3d11: failed to create factory (80004005)`) and leave the game black.
+To build `main` on purpose, run the workflow manually with `source_ref = main`.
+
 See [TETOCO_PATCH.md](TETOCO_PATCH.md) for the full documentation (in Spanish):
 build, install, shortcut configuration, verification and troubleshooting.
 
