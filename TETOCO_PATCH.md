@@ -14,16 +14,22 @@ plugin que ya está en `BepInEx/plugins/TetocoTouch.dll`.
 
 ---
 
+## Ramas
+
+- **`main`**: base actual del fork. Cada push compila y publica el APK en
+  GitHub Releases.
+- **`tetoco-11.2-official`**: baseline oficial de Winlator 11.2 (`3981d86`).
+  Es la rama de esta documentación.
+
 ## Estado actual
 
-- **Rama:** `tetoco-11.2-official`
 - **Último cambio de código:** `8ef450f` — *Keep mouse click fallback alongside touch bridge for menu compatibility*
-- **Base:** Winlator 11.2 oficial, commit `3981d86`
+- **Base de esta rama:** Winlator 11.2 oficial, commit `3981d86`
 - **Último build verificado:** GitHub Actions run `47362650989`
 - **APK de ese build:** `WinlatorTetoco-11.2-official-menufix.apk`
 - **SHA-256:** `2d2f4db7c70c7bedc274deb4d1b0befc09b8a31baf87ede794bc8b5c28978405`
-- **Releases:** cada push a `main` compila y publica el APK en GitHub Releases
-  (tag `tetoco-<run>`).
+- **Releases de `main`:** cada push compila y publica el APK (tag
+  `tetoco-<run>`).
 
 Comportamiento actual:
 
